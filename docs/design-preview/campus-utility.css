@@ -1,0 +1,27 @@
+:root { --blue: #00274c; --ink: #182c3e; --muted: #455e70; --line: #cdd9e2; --green: #28624e; }
+body { background: #f7f9fb; color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.page-header { border-top: 4px solid #ffcb05; padding-top: 26px; }
+h1 { color: var(--blue); font-size: 28px; font-weight: 750; letter-spacing: -.035em; line-height: 1.15; }
+.keep-open { color: #294a63; font-size: 15px; font-weight: 600; line-height: 1.45; }
+.course { color: #294a63; font-size: 17px; font-weight: 600; }
+.task { padding: 19px 19px 18px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+.task h2 { color: var(--blue); font-size: 17px; font-weight: 700; line-height: 1.35; }
+.task-main p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.task.is-active .task-main p { color: #064e81; font-weight: 650; }
+.percent { color: var(--blue); font-size: 18px; }
+.is-complete .state-icon { color: var(--green); }
+.is-active .state-icon { color: #126397; }
+progress { height: 9px; margin-top: 15px; background: #e3eaf0; accent-color: var(--blue); }
+progress::-webkit-progress-bar { background: #e3eaf0; border-radius: 2px; }
+progress::-webkit-progress-value { background: var(--blue); border-radius: 2px; }
+.is-complete progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--blue); }
+.is-complete progress::-moz-progress-bar { background: var(--green); }
+.details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.details summary { padding: 16px 1px; color: var(--blue); font-size: 15px; font-weight: 650; }
+.activity { color: #40576a; font-size: 14px; line-height: 1.5; }
+.activity .done .log-icon { color: var(--green); }
+.activity .active { color: #075b91; font-weight: 650; }
+.activity .active small { color: var(--muted); font-weight: 400; }
+.cancel { margin-top: 23px; padding: 0 20px; border: 1px solid #8ba1b2; border-radius: 5px; background: transparent; color: var(--blue); font: inherit; font-size: 14px; font-weight: 650; }
+.cancel:hover { border-color: var(--blue); background: #ecf2f6; }

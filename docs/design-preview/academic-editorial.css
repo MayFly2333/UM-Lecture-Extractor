@@ -1,0 +1,31 @@
+:root { --blue: #00274c; --ink: #1c2d3e; --muted: #4f6270; --rule: #c7ced2; --green: #315e4f; }
+body { background: #fbfaf6; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+.page { max-width: 690px; padding-top: 56px; }
+.page-header { position: relative; padding-left: 22px; border-left: 3px solid #dba900; }
+h1 { color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-size: 35px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
+.keep-open { color: #294b61; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.course { color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-style: italic; line-height: 1.3; }
+.tasks { gap: 0; border-top: 1px solid var(--rule); }
+.task { padding: 24px 10px 23px 14px; border-bottom: 1px solid var(--rule); }
+.task.is-active { border-left: 3px solid #dba900; padding-left: 11px; background: #fffdf6; }
+.task h2 { color: var(--blue); font-size: 17px; font-weight: 650; letter-spacing: .01em; line-height: 1.35; }
+.task-main p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.task.is-active .task-main p { color: #075681; font-weight: 650; }
+.percent { color: var(--blue); font-family: Consolas, "Courier New", monospace; font-size: 17px; font-weight: 700; }
+.is-complete .state-icon { color: var(--green); }
+.is-active .state-icon { color: #0e648e; }
+progress { height: 6px; margin-top: 16px; background: #e1e5e5; accent-color: var(--blue); }
+progress::-webkit-progress-bar { background: #e1e5e5; }
+progress::-webkit-progress-value { background: var(--blue); }
+.is-complete progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--blue); }
+.is-complete progress::-moz-progress-bar { background: var(--green); }
+.details { margin-top: 30px; border-bottom: 1px solid var(--rule); }
+.details summary { padding: 0 1px 18px; color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 600; }
+.activity { color: #425766; font-size: 14px; line-height: 1.55; }
+.activity .done .log-icon { color: var(--green); }
+.activity .active { color: #075681; font-weight: 650; }
+.activity .active small { color: var(--muted); font-weight: 400; }
+.cancel { margin-top: 28px; padding: 0 4px; border: 0; border-bottom: 2px solid #8295a2; border-radius: 0; background: transparent; color: var(--blue); font: inherit; font-size: 15px; font-weight: 650; }
+.cancel:hover { border-color: var(--blue); }
+@media (max-width: 480px) { .page-header { padding-left: 16px; } h1 { font-size: 30px; } .course { font-size: 19px; } }

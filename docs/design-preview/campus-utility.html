@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Utility · Lecture Extractor Preview</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="campus-utility.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Lecture Extractor</h1>
+      <p class="keep-open">Please keep this window open during extraction.</p>
+      <p class="course">SI 504 · Week 10</p>
+    </header>
+
+    <div class="tasks" aria-label="Selected exports">
+      <section class="task is-complete" aria-label="Transcript TXT export">
+        <span class="state-icon" aria-hidden="true">✓</span>
+        <div class="task-main"><h2>Transcript <span>(TXT)</span></h2><p>Downloaded</p></div>
+        <strong class="percent">100%</strong>
+        <progress value="100" max="100" aria-label="Transcript download progress"></progress>
+      </section>
+      <section class="task is-complete" aria-label="Recording MP4 export">
+        <span class="state-icon" aria-hidden="true">✓</span>
+        <div class="task-main"><h2>Recording <span>(MP4)</span></h2><p>Downloaded</p></div>
+        <strong class="percent">100%</strong>
+        <progress value="100" max="100" aria-label="Recording download progress"></progress>
+      </section>
+      <section class="task is-active" aria-label="Screen Captures PDF export">
+        <span class="state-icon" aria-hidden="true"></span>
+        <div class="task-main"><h2>Screen Captures <span>(PDF)</span></h2><p>Capturing lecture screens...</p></div>
+        <strong class="percent">42%</strong>
+        <progress value="42" max="100" aria-label="Screen Captures progress"></progress>
+      </section>
+    </div>
+
+    <details class="details">
+      <summary>Details</summary>
+      <ul class="activity" aria-label="Processing activity">
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Found your lecture: SI 504 · Week 10.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Found the recording on Lecture Capture.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Transcript downloaded.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Recording ready! 682 MB prepared.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Original recording downloaded.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Recording size confirmed: 2240 × 720 pixels.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Presentation located! X: 0 to 1280, Y: 0 to 720 pixels.</span></li>
+        <li class="done"><span class="log-icon" aria-hidden="true">✓</span><span>Frame check passed!</span></li>
+        <li class="active"><span class="log-icon" aria-hidden="true"></span><span>Capturing lecture screens...<small>This may take a while.</small></span></li>
+      </ul>
+    </details>
+    <button class="cancel" type="button">Cancel</button>
+  </main>
+</body>
+</html>

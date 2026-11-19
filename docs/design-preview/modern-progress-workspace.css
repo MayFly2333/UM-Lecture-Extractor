@@ -1,0 +1,32 @@
+:root { --blue: #00274c; --ink: #18344b; --muted: #496276; --green: #216653; }
+body { background: linear-gradient(180deg, #eef4f9 0, #f7f9fb 340px); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.page { width: min(100% - 32px, 730px); padding-top: 46px; }
+.page-header { padding: 0 4px; }
+h1 { color: var(--blue); font-size: 30px; font-weight: 760; letter-spacing: -.04em; line-height: 1.15; }
+.keep-open { display: inline-block; margin-bottom: 23px; padding: 9px 13px; border-left: 3px solid #e4b500; border-radius: 4px 8px 8px 4px; background: #fff9dc; color: #294b61; font-size: 14px; font-weight: 650; line-height: 1.4; }
+.course { color: #31536b; font-size: 17px; font-weight: 650; }
+.tasks { gap: 16px; }
+.task { padding: 21px 21px 22px; border: 1px solid #dbe5ed; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #00274c0b; }
+.task.is-complete { border-color: #cfe2da; background: #f8fcfa; }
+.task.is-active { border-color: #8cb7d1; box-shadow: 0 0 0 2px #b7d3e550, 0 5px 18px #00274c12; }
+.task h2 { color: var(--blue); font-size: 17px; font-weight: 730; line-height: 1.35; }
+.task-main p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.task.is-active .task-main p { color: #075783; font-weight: 650; }
+.percent { color: var(--blue); font-size: 19px; font-weight: 740; }
+.is-complete .state-icon { color: var(--green); }
+.is-active .state-icon { color: #0873aa; }
+progress { height: 11px; margin-top: 16px; border-radius: 999px; background: #e6eef3; accent-color: var(--blue); }
+progress::-webkit-progress-bar { border-radius: 999px; background: #e6eef3; }
+progress::-webkit-progress-value { border-radius: 999px; background: #0873aa; }
+.is-complete progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { border-radius: 999px; background: #0873aa; }
+.is-complete progress::-moz-progress-bar { background: var(--green); }
+.details { margin-top: 30px; padding: 0 20px; border: 1px solid #dbe5ed; border-radius: 10px; background: #fff; }
+.details summary { padding: 17px 0; color: var(--blue); font-size: 15px; font-weight: 700; }
+.activity { color: #415d70; font-size: 14px; line-height: 1.5; }
+.activity .done .log-icon { color: var(--green); }
+.activity .active { color: #075783; font-weight: 650; }
+.activity .active small { color: var(--muted); font-weight: 400; }
+.cancel { margin-top: 23px; padding: 0 20px; border: 1px solid #a2b6c4; border-radius: 8px; background: #fff; color: var(--blue); font: inherit; font-size: 14px; font-weight: 700; }
+.cancel:hover { border-color: var(--blue); background: #f5f9fc; }
+@media (max-width: 480px) { .task { padding: 17px; } .details { padding: 0 16px; } }

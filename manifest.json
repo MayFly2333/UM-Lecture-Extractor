@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "UM Lecture Extractor",
+  "version": "0.2.2",
+  "description": "Export transcripts, original recordings, and presentation screen captures from authorized U-M Lecture Capture pages.",
+  "permissions": ["activeTab", "downloads"],
+  "optional_host_permissions": ["https://s3.amazonaws.com/*", "https://leccap.engin.umich.edu/*"],
+  "action": {
+    "default_title": "UM Lecture Extractor",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leccap.engin.umich.edu/leccap/player/r/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

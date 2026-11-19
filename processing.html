@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture Extractor</title>
+  <link rel="stylesheet" href="processing.css">
+  <script src="pdf.js" defer></script>
+  <script src="frames.js" defer></script>
+  <script src="local-video.js" defer></script>
+  <script src="processing.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Lecture Extractor</h1>
+    <p id="keep-open">Please keep this window open during extraction.</p>
+    <p id="lecture-context" hidden></p>
+    <div id="export-tasks">
+      <section class="export-task" id="task-transcript" data-state="pending" aria-label="Transcript TXT export" hidden>
+        <div class="task-icon" aria-hidden="true"></div>
+        <div class="task-body"><h2>Transcript <span>(TXT)</span></h2><p id="task-transcript-message">Extracting transcript...</p></div>
+        <strong class="task-percent" id="task-transcript-percent">0%</strong>
+        <progress id="task-transcript-progress" max="100" value="0" aria-label="Transcript download progress"></progress>
+      </section>
+      <section class="export-task" id="task-recording" data-state="pending" aria-label="Recording MP4 export" hidden>
+        <div class="task-icon" aria-hidden="true"></div>
+        <div class="task-body"><h2>Recording <span>(MP4)</span></h2><p id="task-recording-message">Getting your recording...</p></div>
+        <strong class="task-percent" id="task-recording-percent">0%</strong>
+        <progress id="task-recording-progress" max="100" value="0" aria-label="Recording download progress"></progress>
+      </section>
+      <section class="export-task" id="task-captures" data-state="pending" aria-label="Screen Captures PDF export" hidden>
+        <div class="task-icon" aria-hidden="true"></div>
+        <div class="task-body"><h2>Screen Captures <span>(PDF)</span></h2><p id="task-captures-message">Preparing the recording...</p></div>
+        <strong class="task-percent" id="task-captures-percent">0%</strong>
+        <progress id="task-captures-progress" max="100" value="0" aria-label="Screen Captures download progress"></progress>
+      </section>
+    </div>
+    <p id="result" role="status" aria-live="polite" hidden></p>
+    <details id="details">
+      <summary>Details</summary>
+      <ul id="activity" aria-label="Processing activity" tabindex="0"></ul>
+      <div id="recovery" hidden>
+        <label>Use an MP4 of this recording from your computer
+          <input id="local-file" type="file" accept=".mp4,video/mp4">
+        </label>
+      </div>
+      <div id="visual-check" hidden>
+        <div class="preview-wrap"><img id="preview" alt="Current video frame"><div id="crop-outline"></div></div>
+        <div id="manual-crop" hidden>
+          <div class="crop-grid">
+            <label>X <input id="crop-x" type="number" min="0" step="1"></label>
+            <label>Y <input id="crop-y" type="number" min="0" step="1"></label>
+            <label>Width <input id="crop-width" type="number" min="1" step="1"></label>
+            <label>Height <input id="crop-height" type="number" min="1" step="1"></label>
+          </div>
+          <button id="manual-continue" type="button">Continue with this crop</button>
+        </div>
+      </div>
+    </details>
+    <button id="cancel" type="button">Cancel</button>
+    <video id="local-video" preload="auto" muted playsinline hidden></video>
+  </main>
+</body>
+</html>

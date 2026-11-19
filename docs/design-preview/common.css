@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; }
+.page { width: min(100% - 32px, 720px); margin: 0 auto; padding: 48px 0 64px; }
+h1, h2, p { margin-top: 0; }
+.page-header h1 { margin-bottom: 18px; }
+.keep-open { margin-bottom: 22px; }
+.course { margin-bottom: 26px; overflow-wrap: anywhere; }
+.tasks { display: grid; gap: 14px; }
+.task { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
+.task-main { min-width: 0; }
+.task h2 { margin: 0; }
+.task h2 span { font-size: .8em; font-weight: 600; }
+.task-main p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.percent { align-self: center; font-variant-numeric: tabular-nums; }
+.state-icon, .log-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; border: 1.7px solid currentColor; border-radius: 50%; font-weight: 700; line-height: 1; }
+.state-icon { width: 21px; height: 21px; margin-top: 1px; font-size: 13px; }
+.task.is-active .state-icon, .activity .active .log-icon { border-color: currentColor; border-right-color: transparent; animation: spin .9s linear infinite; }
+progress { grid-column: 2 / 4; display: block; width: 100%; border: 0; pointer-events: none; user-select: none; cursor: default; }
+.details { margin-top: 28px; }
+.details summary { cursor: pointer; }
+.activity { margin: 0 0 16px; padding: 0; list-style: none; }
+.activity li { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 0; }
+.log-icon { width: 17px; height: 17px; margin-top: 2px; font-size: 10px; }
+.activity small { display: block; margin-top: 2px; font-size: .92em; }
+.cancel { min-height: 44px; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #b88600; outline-offset: 3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .task.is-active .state-icon, .activity .active .log-icon { animation: none; border-right-color: currentColor; } }
+@media (max-width: 480px) { .page { padding-top: 28px; } .task { column-gap: 9px; } }

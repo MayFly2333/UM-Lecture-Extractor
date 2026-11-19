@@ -1,0 +1,51 @@
+# Editor, operating system, and build files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+dist/
+*.log
+*.tmp
+*.part
+*.crdownload
+
+# Python prototype environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local recordings, captions, and generated exports
+*.mp4
+*.m4v
+*.mov
+*.mkv
+*.webm
+*.vtt
+*.srt
+*_transcript.txt
+*_screen_captures.pdf
+slides.pdf
+overview.jpg
+slide_*.jpg
+frame_*.jpg
+**/frames/
+captures/
+recordings/
+transcripts/
+exports/
+outputs/
+tmp/
+temp/
+
+# Generated Python prototype output
+prototype/extracted_slides/
+prototype/ty1/
+prototype/metadata.json
+
+# Local browser layout checks
+.layout-*
+.render-check*
+.edge-layout-profile/
+.chrome-profile/
