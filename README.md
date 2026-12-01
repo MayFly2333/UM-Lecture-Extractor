@@ -1,191 +1,175 @@
 # UM Lecture Extractor
 
-[**Download Latest Release**](https://github.com/MayFly2333/UM-Lecture-Extractor/releases/latest) · [**Development Journal**](docs/development-journal.md)
+![Release](https://img.shields.io/github/v/release/MayFly2333/UM-Lecture-Extractor)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Platform](https://img.shields.io/badge/platform-Chrome%20MV3-blue)
+![Processing](https://img.shields.io/badge/processing-local-green)
 
-UM Lecture Extractor is a Chrome Manifest V3 extension for exporting content from a University of Michigan Lecture Capture recording that you are authorized to access.
+**Turn lecture recordings into study-ready materials.**
 
-It can save a timestamped transcript (`.txt`), the original recording (`.mp4`), and presentation screen captures with video timestamps (`.pdf`).
+UM Lecture Extractor is a Chrome Manifest V3 extension for exporting timestamped transcripts, original video recordings, and representative screen captures from University of Michigan Lecture Capture.
 
-Processing runs in your browser; no Python installation or external service is required.
+Designed for lecture review, note-taking, and offline study, the extension processes lecture materials locally in the browser. No Python installation, external backend, or API keys are required.
 
-**Disclaimer:** This is an unofficial student project. The extension is independently developed and is not affiliated with, endorsed by, or supported by the University of Michigan. It does not grant access to recordings. Use it only with recordings you are permitted to access and export, and respect the rights of instructors and other content owners. The MIT license in this repository applies to the project code, not to lecture recordings or exported content.
-
-## Features
-
-- **Transcript (TXT):** Export available English caption cues as a searchable text document with timestamps.
-- **Recording (MP4):** Download the original lecture recording without transcoding.
-- **Screen Captures (PDF):** Automatically select representative frames from the presentation or screen-sharing region and generate a PDF with video timestamps.
-- **Independent Exports:** Select any combination of the three formats.
-- **Progress Tracking:** Monitor each export separately, with detailed activity logs and error messages.
-- **Recovery Options:** Use a local MP4 fallback or manually select the presentation region when automatic preparation or crop detection fails.
+[**Download Latest Release**](https://github.com/MayFly2333/UM-Lecture-Extractor/releases/latest) · [**Development Journal**](docs/development-journal.md) · [**Report an Issue**](https://github.com/MayFly2333/UM-Lecture-Extractor/issues)
 
 ## Project Preview
 
-The extension provides a browser-based workflow for extracting lecture materials and monitoring the progress of each export.
-
 ![UM Lecture Extractor showing all three completed exports](docs/images/29-all-exports-completed.png)
 
-*The Processing page after successfully completing the transcript, recording, and screen capture exports.*
+*The Processing page after successfully completing all three exports.*
 
-The project began as a Python/OpenCV experiment and evolved into a Chrome extension using browser media APIs, Canvas, and local PDF generation.
+## Features
 
-The [Development Journal](docs/development-journal.md) documents this process in detail, including the initial investigation, prototype, architecture, interface design, debugging, and testing.
+| Export | Description |
+|---|---|
+| **Transcript (.txt)** | Searchable, timestamped lecture captions for reviewing explanations and taking notes. |
+| **Recording (.mp4)** | Original lecture recording for offline viewing, without transcoding. |
+| **Screen Captures (.pdf)** | Representative presentation frames with timestamps, including slides, annotations, code examples, and live demonstrations. |
 
-## Install in Chrome
+- **Independent Exports:** Select any combination of the three formats.
+- **Automatic Frame Selection:** Detect the presentation region, identify visual changes, and filter redundant frames.
+- **Progress Tracking:** Monitor each export independently with progress indicators, activity logs, and error messages.
+- **Recovery Options:** Use a local MP4 fallback or manually select the presentation region when automatic detection fails.
+- **Local Processing:** Process lecture materials directly in the browser without uploading them to an external service.
 
-### Option 1: Download the Latest Release (Recommended)
+## Installation
+
+### Option 1: Install from GitHub Releases (Recommended)
 
 1. Visit the [latest GitHub Release](https://github.com/MayFly2333/UM-Lecture-Extractor/releases/latest).
-2. Download `UM-Lecture-Extractor-v0.2.2.zip`.
+2. Download the release ZIP file.
 3. Extract the ZIP file to a local folder.
 4. Open `chrome://extensions` in Google Chrome.
 5. Enable **Developer mode**.
 6. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
 
-Keep the extracted folder on your computer after installation. Chrome loads the extension from that location.
+Keep the extracted folder on your computer after installation, as Chrome loads the extension from that location.
 
 ### Option 2: Install from Source
 
-1. Clone or download this repository.
-2. Open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select the repository root containing `manifest.json`.
+Clone the repository:
 
-The extension uses vanilla JavaScript, HTML, and CSS. No build step or package installation is required.
+```bash
+git clone https://github.com/MayFly2333/UM-Lecture-Extractor.git
+```
+
+Open `chrome://extensions`, enable **Developer mode**, and load the repository root containing `manifest.json` as an unpacked extension.
+
+The extension is built with vanilla JavaScript, HTML, and CSS. No package installation, build step, Python environment, or API key is required.
 
 **Updating an existing installation:** Click **Reload** for the extension in `chrome://extensions`, then refresh the Lecture Capture tab.
 
 ## How to Use
 
-1. Sign in through the normal U-M website and open an authorized recording at:
+1. Obtain the necessary permission to download or extract the lecture materials.
+2. Sign in through the normal U-M website and open an authorized lecture recording at:
 
    `https://leccap.engin.umich.edu/leccap/player/r/<recording-id>`
 
-2. Open the UM Lecture Extractor extension.
+3. Open the UM Lecture Extractor extension.
+4. Confirm the detected course and select the desired export formats.
+5. Click **Extract & Download**.
+6. Keep the Processing tab open until the selected exports finish.
 
-3. Confirm the detected course and select any combination of:
-   - Transcript (`.txt`)
-   - Recording (`.mp4`)
-   - Screen Captures (`.pdf`)
+Transcript and Screen Captures are selected by default.
 
-   Transcript and Screen Captures are selected by default.
+Each selected export has its own progress card. The **Details** panel provides activity logs, error messages, and recovery controls. Completed files are saved through Chrome's download manager.
 
-4. Click **Extract & Download**.
+If automatic video preparation fails, the extension can use a local MP4 of the same recording. Manual crop selection is available when the presentation region cannot be detected automatically.
 
-5. Keep the Processing tab open until the selected tasks finish.
+## How It Works
 
-Each selected export has its own progress card. The **Details** panel contains the activity log, errors, and recovery controls.
+### Transcript
 
-If Chrome asks for access to the discovered MP4 host, decide whether to grant it.
+Reads available English caption cues from the Lecture Capture player and exports them as searchable, timestamped text.
 
-If automatic video preparation fails, the Processing page can use a local MP4 of the same recording. If slide coordinates cannot be validated, it offers manual crop controls.
+### Recording
 
-### Understanding the Export Formats
+Downloads the original MP4 without re-encoding or reducing video quality.
 
-**Transcript (TXT)**
+### Screen Captures
 
-The transcript uses English caption cues exposed by the Lecture Capture player and includes timestamps. The extension does not perform speech recognition.
+Samples video frames from the presentation or screen-sharing region, detects visual changes, filters redundant frames, and generates a PDF with video timestamps.
 
-**Recording (MP4)**
+The PDF captures selected visual states throughout the lecture, including annotations, code examples, and software demonstrations that may not appear in the original slides. Timestamps allow users to return to the corresponding parts of the recording for additional context.
 
-The recording export saves the original MP4 without transcoding.
+The generated PDF is not a reconstruction of the original slide deck. Selecting Screen Captures alone does not create a visible MP4 download.
 
-**Screen Captures (PDF)**
+## Testing & Validation
 
-The extension samples frames from the presentation or screen-sharing region, identifies visual changes, and selects representative images for the PDF.
+UM Lecture Extractor has been tested repeatedly on real U-M Lecture Capture recordings and used regularly for personal study. All three core export features have been implemented and have worked reliably in repeated day-to-day use.
 
-Each selected capture includes its corresponding video timestamp.
+### Representative Test
 
-This is not a reconstruction of the instructor's original PowerPoint presentation. The generated PDF represents selected visual states from the lecture recording, including slides, annotations, and software demonstrations.
-
-The extension does not export camera or whiteboard feeds separately.
-
-Selecting Screen Captures alone does not create a visible MP4 download.
-
-## Permissions and Privacy
-
-| Access | Purpose |
+| Metric | Result |
 |---|---|
-| `activeTab` | Identify the Lecture Capture tab when you open the extension. |
+| Recording | SI 504 — Week 10 |
+| Lecture duration | Approximately 65 minutes |
+| Selected screen captures | 139 |
+| Generated PDF size | Approximately 16.3 MB |
+
+Additional testing, including the SI 504 Week 2 recording, has covered:
+
+- Lecture detection and resource discovery.
+- Transcript, recording, and screen capture exports.
+- Video preparation and presentation region detection.
+- Frame selection and PDF generation.
+- Independent progress tracking and completion states.
+- Error reporting and recovery workflows.
+
+Detailed testing procedures and results are available in Chapter 8 of the [Development Journal](docs/development-journal.md).
+
+## Responsible Use
+
+UM Lecture Extractor is an unofficial, independently developed student project. It is not affiliated with, endorsed by, or supported by the University of Michigan.
+
+Users must obtain the necessary permission from their instructors or relevant rights holders before downloading or extracting lecture materials and comply with applicable university policies.
+
+The extension does not grant access to restricted recordings or bypass authentication. Users are responsible for ensuring that their use of exported materials respects copyright and content ownership.
+
+## Privacy & Permissions
+
+The extension reuses the user's existing authenticated browser session. It does not collect credentials, upload lecture content, or send content to an external backend or AI service.
+
+| Permission | Purpose |
+|---|---|
+| `activeTab` | Identify the active Lecture Capture tab. |
 | `downloads` | Save selected TXT, MP4, and PDF files through Chrome. |
-| Content script on `leccap.engin.umich.edu/leccap/player/r/*` | Read player metadata and available captions from the recording page. |
-| Optional access to `leccap.engin.umich.edu` or `s3.amazonaws.com` | Fetch a discovered MP4 into temporary browser storage for Screen Captures. The extension requests access to the relevant host when needed. |
+| Content script on `leccap.engin.umich.edu/leccap/player/r/*` | Read player metadata and available captions. |
+| Optional host access to `leccap.engin.umich.edu` or `s3.amazonaws.com` | Prepare video files for local screen capture processing. |
 
-The extension reuses your existing authenticated browser session.
+Screen capture processing uses temporary browser disk storage for the recording. The extension attempts to remove temporary files after completion or cancellation.
 
-It does not ask for or store credentials, bypass access controls, upload lecture content, or send content to an external backend or AI service.
+Only the selected export formats are saved to Chrome's download location.
 
-Screen Captures streams the MP4 into temporary browser disk storage, processes it locally, and attempts to remove the temporary copy after extraction or cancellation.
+## Known Limitations
 
-Chrome's Downloads folder receives only the formats you selected.
+- **Caption Availability:** Transcript export requires available English caption cues. Speech recognition is not supported.
+- **Presentation Detection:** Automatic crop detection depends on compatible recording layouts and Product API metadata. Camera and whiteboard feeds are not exported separately.
+- **Processing Requirements:** Large recordings may require significant processing time, memory, and temporary browser storage.
+- **Frame Selection:** Visual difference detection may retain near-duplicate frames, capture intermediate states, or miss subtle changes.
+- **Video Hosts:** Automatic video preparation currently supports the Lecture Capture host and `s3.amazonaws.com`. Other hosts require the local MP4 fallback.
+- **Compatibility:** Not all Lecture Capture configurations have been tested.
 
-You can inspect the extension's source code before loading it.
+## Development & Documentation
 
-## Limitations
+The project began as a Python/OpenCV frame extraction experiment and evolved into a Chrome extension using browser media APIs, Canvas, and local PDF generation.
 
-- **Caption availability:** Transcript export requires readable English caption cues in the player. If cues are unavailable, start playback and retry. The extension does not perform speech-to-text.
-- **Presentation detection:** Automatic crop detection depends on valid Product API metadata that matches the decoded video. Manual crop selection is available when a match cannot be established.
-- **Processing requirements:** Screen Captures requires enough temporary browser storage for the MP4 and enough memory for selected frames and PDF creation. Large or unusual recordings may take a long time or fail during browser video decoding.
-- **Video hosts:** Automatic MP4 preparation supports the Lecture Capture host and `s3.amazonaws.com`. Recordings on other hosts require the local MP4 fallback until those hosts are reviewed.
-- **Recording compatibility:** Browser permissions, caption availability, and exported video layouts vary by recording. The extension has been tested with selected U-M Lecture Capture recordings, but not every possible configuration.
-- **Frame selection:** The algorithm uses visual differences rather than semantic understanding. It may retain near-duplicate frames, capture intermediate states, or miss subtle changes.
-- **Processing lifecycle:** Keep the Processing tab open while exports run. Cancel stops ongoing work.
+The development process is documented in an approximately 2,880-line journal covering technical investigations, prototyping, design decisions, implementation, debugging, testing, and reflection.
 
-## Development and Documentation
-
-UM Lecture Extractor was developed iteratively, beginning with an investigation of the Lecture Capture player and a Python-based frame extraction prototype.
-
-The browser implementation introduced additional challenges involving cross-origin media access, video decoding, asynchronous seeking, frame selection, PDF generation, and download state management.
-
-The interface also evolved through multiple design concepts and testing iterations.
-
-The complete development process is documented in the following resources:
-
-- [Development Journal](docs/development-journal.md) — A detailed account of the project's motivation, experiments, implementation, debugging, testing, and reflection.
-- [Development Screenshots](docs/images/) — 29 figures documenting technical experiments, intermediate interfaces, errors, and final results.
+- [Development Journal](docs/development-journal.md) — Complete development process and technical decisions.
+- [Development Screenshots](docs/images/) — 29 figures documenting experiments, interface iterations, and results.
 - [Design Exploration](docs/design-preview/) — Alternative Processing page design concepts.
-- [Python Prototype](prototype/) — The original frame extraction experiment.
-
-### Testing Highlights
-
-The extension was evaluated using real U-M Lecture Capture recordings.
-
-For the SI 504 Week 10 recording, the screen capture pipeline successfully generated a PDF containing **139 selected frames**, approximately **16.3 MB** in size, from a recording approximately 65 minutes long.
-
-A second test using SI 504 Week 2 helped evaluate resource discovery, video preparation, presentation region detection, and frame extraction on another recording.
-
-Additional interface testing covered independent export progress, completion states, error reporting, and the Details panel.
-
-See [Chapter 8 of the Development Journal](docs/development-journal.md) for the evaluation process and results.
-
-## Repository Contents
-
-The repository contains both the extension source code and documentation of its development.
-
-| Path | Description |
-|---|---|
-| `manifest.json` | Chrome Manifest V3 configuration and permissions. |
-| `content.js` | Lecture Capture page integration and resource discovery. |
-| `popup.html`, `popup.css`, `popup.js` | Extension popup and export selection interface. |
-| `processing.html`, `processing.css`, `processing.js` | Processing workflow, progress reporting, and export coordination. |
-| `local-video.js` | Browser-based video preparation and local video handling. |
-| `frames.js` | Video frame sampling, visual change detection, and frame selection. |
-| `pdf.js` | PDF generation from selected screen captures. |
-| `prototype/` | Original Python/OpenCV frame extraction prototype. |
-| `docs/design-preview/` | UI design exploration materials. |
-| `docs/development-journal.md` | Complete development journal. |
-| `docs/images/` | Screenshots and figures referenced in the journal. |
-
-The Chrome extension is implemented without a framework or build step.
+- [Python Prototype](prototype/) — Original frame extraction experiment.
 
 The Python prototype and development documentation are not required to run the extension.
 
-A packaged version is available through [GitHub Releases](https://github.com/MayFly2333/UM-Lecture-Extractor/releases).
-
 ## License
 
-The project source code is released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
 
-This license applies to the source code in this repository, not to lecture recordings, captions, presentation materials, or other third-party content processed or exported by the extension.
+The license applies to the project source code, not to lecture recordings, captions, presentation materials, or other third-party content processed or exported by the extension.
 
 ---
 
